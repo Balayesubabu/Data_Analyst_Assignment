@@ -1,0 +1,18 @@
+2. Outlet-wise count of tickets created AND closed
+
+---(a) Same day
+Compare date part of created_at and closed_at.
+Formula logic (Excel):
+=SUMPRODUCT(--(ticket!D:D=A2), --(INT(ticket!B:B)=INT(ticket!C:C)))
+
+
+---(b) Same hour of the same day
+Check both:
+•	Same date
+•	Same hour
+Formula logic (Excel):
+=SUMPRODUCT(
+ --(ticket!D:D=A2),
+ --(INT(ticket!B:B)=INT(ticket!C:C)),
+ --(HOUR(ticket!B:B)=HOUR(ticket!C:C))
+)
